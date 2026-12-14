@@ -121,6 +121,14 @@ h1{font-size:clamp(46px,8vw,132px);font-weight:900;letter-spacing:-.055em;line-h
 .ck{position:fixed;left:16px;bottom:16px;z-index:55;width:min(440px,calc(100% - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:20px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);transform:translateY(160%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .ck.on{transform:none}.ck p{font-size:14px;margin:0 0 14px;color:var(--soft)}
 .ckb{display:flex;gap:8px;flex-wrap:wrap}.ckb .btn{min-height:46px;font-size:15px;padding:0 20px;flex:1 1 auto}
+.pk{display:grid;gap:10px}
+.pko{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr;column-gap:14px;align-items:center;padding:20px;border-radius:22px;border:2px solid var(--line);background:var(--bg);transition:border-color .2s,transform .2s,background .2s}
+.pko:hover{transform:translateY(-2px)}.pko:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.pko b{font-size:20px;letter-spacing:-.02em}.pko small{grid-column:2;color:var(--soft);font-size:14px;margin-top:4px}
+.pkr{grid-row:span 2;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);position:relative;transition:border-color .2s}
+.pko[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+.pko[aria-pressed=true] .pkr{border-color:var(--blue)}.pko[aria-pressed=true] .pkr::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--blue)}
+.pkgo{width:100%;margin-top:6px}.pkgo[aria-disabled=true]{opacity:.45}
 /* marquee */
 .mq{background:var(--lime);color:var(--k);overflow:hidden;padding:22px 0;transform:rotate(-2deg) scale(1.04);margin:-10px 0 0}
 .mq div{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite;font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-.04em;white-space:nowrap}
@@ -254,7 +262,7 @@ input:focus{border-color:var(--blue);outline:none}
 <nav>
   <a class="logo" href="#top"><i></i>English with Aibek</a>
   <ul><li><a href="#formats">Форматы</a></li><li><a href="#topics">Темы</a></li><li><a href="#how">Как проходит</a></li><li><a href="#prices">Цены</a></li><li><a href="#faq">Вопросы</a></li></ul>
-  <button class="btn" data-open="book">Записаться</button>
+  <button class="btn" data-open="pick">Записаться</button>
 </nav>
 
 <header class="band hero" id="top">
@@ -265,7 +273,7 @@ input:focus{border-color:var(--blue);outline:none}
     <div class="hgrid">
       <div>
         <p class="soft">Индивидуальные уроки и speaking club в группах до 5 человек. Никакой зубрёжки: только живая речь на темы, которые тебе интересны.</p>
-        <div class="ctas"><button class="btn mag" data-open="book">Занять место <span class="ar">→</span></button><button class="btn o mag" data-open="quiz">Тест уровня · 1 мин</button></div>
+        <div class="ctas"><button class="btn mag" data-open="pick">Записаться <span class="ar">→</span></button><button class="btn o mag" data-open="quiz">Тест уровня · 1 мин</button></div>
       </div>
       <div class="tk">
         <div class="hd"><span>Ближайшая встреча · Zoom</span><span id="hPr">990 ₽</span></div>
@@ -336,8 +344,8 @@ input:focus{border-color:var(--blue);outline:none}
 
 <section class="band final" id="final">
   <h2 class="rv">Твоё место<br>ждёт</h2>
-  <p class="rv" id="finTxt">В группе всего 5 мест. Выбери тему и время.</p>
-  <button class="btn mag rv" data-open="book">Занять место <span class="ar">→</span></button>
+  <p class="rv" id="finTxt">Выбери формат: индивидуальные уроки или speaking club.</p>
+  <button class="btn mag rv" data-open="pick">Записаться <span class="ar">→</span></button>
 </section>
 
 <footer class="band" style="padding-block:40px"><div class="wrap">
@@ -346,7 +354,7 @@ input:focus{border-color:var(--blue);outline:none}
   <div class="legal"><span>© <span id="yr"></span> English with Aibek</span><button class="lnk2" data-open="legal" data-tab="privacy">Политика конфиденциальности</button><button class="lnk2" data-open="legal" data-tab="consent">Согласие на обработку данных</button><button class="lnk2" data-open="legal" data-tab="cookie">Cookie</button></div>
 </div></footer>
 
-<div class="bar" id="bar"><div><span id="barT">Speaking club</span><small id="barS">Ближайшая встреча</small></div><button class="btn" data-open="book">Занять место</button></div>
+<div class="bar" id="bar"><div><span id="barT">Speaking club</span><small id="barS">Ближайшая встреча</small></div><button class="btn" data-open="pick">Записаться</button></div>
 
 <div class="ov" id="book" role="dialog" aria-modal="true" aria-labelledby="bookH"><div class="md">
   <button class="x" data-close aria-label="Закрыть">×</button>
@@ -362,6 +370,19 @@ input:focus{border-color:var(--blue);outline:none}
   <p class="err" id="sErr" role="alert"></p>
   <div class="acts"><a class="btn" id="payBtn" href="#">Оплатить через ЮMoney</a><button class="btn l" id="tgBtn" type="button">Отправить заявку</button></div>
   <p class="note soft">После оплаты отправь заявку: текст скопируется, останется вставить его в чат с @t2bej. Ссылку на Zoom пришлю перед встречей.</p>
+</div></div>
+
+<div class="ov" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickH"><div class="md">
+  <button class="x" data-close aria-label="Закрыть">×</button>
+  <h2 id="pickH">Запись</h2>
+  <p class="soft" style="margin:-6px 0 20px">Выбери формат, и я отвечу тебе в Telegram.</p>
+  <div class="pk" id="pk">
+    <button type="button" class="pko" data-v="ind" aria-pressed="false"><span class="pkr"></span><b>Индивидуальные уроки</b><small>Один на один, под твою цель · 1&nbsp;490&nbsp;₽ за урок, пакеты от 890&nbsp;₽</small></button>
+    <button type="button" class="pko" data-v="club" aria-pressed="false"><span class="pkr"></span><b>Speaking club</b><small>Группа до 5 человек · Вт, Чт 19:00 и Сб 12:00 МСК · 990&nbsp;₽, абонемент 800&nbsp;₽</small></button>
+  </div>
+  <p class="err" id="pkErr" role="alert"></p>
+  <a class="btn pkgo" id="pkGo" href="https://t.me/t2bej" target="_blank" rel="noopener">Записаться в Telegram <span class="ar">→</span></a>
+  <p class="note soft">Откроется чат с @t2bej, а текст заявки уже будет готов: останется нажать «Отправить».</p>
 </div></div>
 
 <div class="ov" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quizH"><div class="md">
@@ -587,6 +608,16 @@ let ckv=null;try{ckv=localStorage.getItem('ck');}catch(_){}
 if(!ckv)setTimeout(()=>$('ck').classList.add('on'),1500);
 function ckSet(v){try{localStorage.setItem('ck',v);}catch(_){}$('ck').classList.remove('on');onScroll();}
 $('ckYes').addEventListener('click',()=>ckSet('all'));$('ckNo').addEventListener('click',()=>ckSet('necessary'));
+
+// ===== Выбор формата → Telegram =====
+let pkV=null;
+const pkMsg={ind:'Здравствуйте, Айбек! Хочу записаться на индивидуальные уроки английского.',club:'Здравствуйте, Айбек! Хочу записаться в speaking club.'};
+function pkSet(v){pkV=v;$('pk').querySelectorAll('.pko').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('pkErr').textContent='';
+  const g=$('pkGo');g.setAttribute('aria-disabled','false');g.href='https://t.me/'+TG+'?text='+encodeURIComponent(pkMsg[v]);}
+$('pkGo').setAttribute('aria-disabled','true');
+$('pk').addEventListener('click',e=>{const b=e.target.closest('.pko');if(b)pkSet(b.dataset.v);});
+$('pkGo').addEventListener('click',e=>{if(!pkV){e.preventDefault();$('pkErr').textContent='Выбери формат: индивидуальные уроки или speaking club';return;}
+  try{navigator.clipboard.writeText(pkMsg[pkV]).catch(()=>{});}catch(_){}confetti();});
 }</script>
 </body>
 </html>
